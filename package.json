@@ -1,0 +1,82 @@
+{
+  "name": "@pal-lang/framework-vue",
+  "version": "0.1.0",
+  "description": "PAL framework plugin for Vue: the scripts of .vue files as code, and what their templates name, as uses.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "pal",
+    "pal-lang",
+    "pal-plugin"
+  ],
+  "homepage": "https://getpal.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pal-lang/framework-vue.git"
+  },
+  "bugs": "https://github.com/pal-lang/framework-vue/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "main": "./dist/src/framework/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/src/framework/index.d.ts",
+      "default": "./dist/src/framework/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "docs",
+    "conformance",
+    "README.md"
+  ],
+  "pal": {
+    "plugin": 1,
+    "plugins": [
+      {
+        "kind": "framework",
+        "id": "vue",
+        "contract": 2,
+        "for": [
+          "typescript",
+          "javascript"
+        ],
+        "needs": [
+          "tpl-engine/vue"
+        ],
+        "main": "dist/src/framework/index.js"
+      },
+      {
+        "kind": "tpl-engine",
+        "id": "vue",
+        "contract": 1,
+        "for": [
+          "typescript",
+          "javascript"
+        ],
+        "main": "dist/src/tpl-engine/index.js"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@pal-lang/cli": "0.1.0",
+    "@pal-lang/sdk": "0.1.0",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@vue/compiler-dom": "^3.5.43",
+    "@vue/compiler-sfc": "^3.5.43",
+    "entities": "^7.0.1"
+  }
+}
