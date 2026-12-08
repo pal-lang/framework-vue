@@ -52,7 +52,7 @@ test("without its engine the framework says what it lacks (W004) and reads the s
   ] as const) {
     await t.test(folder, async (t) => {
       assert.deepEqual(await read(project(t, { engineFolder: folder })), {
-        warnings: [["W004", "pal.toml", 5, `A plugin the source uses needs a plugin that is not there. \`@pal-lang/framework-vue@0.1.0\` (framework/vue) needs tpl-engine/vue, which ${why}`]],
+        warnings: [["W004", "pal.toml", 5, `A plugin the source uses needs a plugin that is not there. \`@pal-lang/framework-vue@0.1.1\` (framework/vue) needs tpl-engine/vue, which ${why}`]],
         symbols: ["save"],
         uses: [],
       });
